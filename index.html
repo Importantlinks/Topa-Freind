@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>નવા વર્ષની શુભેચ્છા 2026 | Happy New Year</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 90%;
+            padding: 2rem;
+            z-index: 10;
+            position: relative;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeIn 1.5s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+            z-index: -1;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fad0c4, #a1c4fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s infinite alternate;
+        }
+
+        .year {
+            font-size: 6rem;
+            text-align: center;
+            margin: 1rem 0;
+            font-weight: 700;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fad0c4, #a1c4fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: bounce 2s infinite;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .message-container {
+            position: relative;
+            margin: 2rem 0;
+            min-height: 200px;
+        }
+
+        .message {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 1s forwards;
+            animation-delay: 1s;
+        }
+
+        .gujarati {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #fad0c4;
+        }
+
+        .typing-animation {
+            border-right: 2px solid rgba(255, 255, 255, 0.7);
+            white-space: nowrap;
+            overflow: hidden;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+            margin: 0 auto;
+            width: fit-content;
+        }
+
+        .signature {
+            text-align: right;
+            font-style: italic;
+            margin-top: 2rem;
+            font-size: 1.3rem;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+            animation-delay: 4s;
+            color: #a1c4fd;
+        }
+
+        .fireworks-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
+            animation: explode 2s forwards;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 20px;
+            opacity: 0;
+            animation: confettiFall 5s linear forwards;
+        }
+
+        .ios-button {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            padding: 12px 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            display: block;
+            margin: 2rem auto 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .ios-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .ios-button:active {
+            transform: translateY(1px);
+        }
+
+        .balloon {
+            position: fixed;
+            width: 40px;
+            height: 50px;
+            border-radius: 50%;
+            bottom: -60px;
+            animation: balloonRise 15s linear forwards;
+            z-index: 2;
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.7);
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .decoration {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.7;
+            z-index: 5;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
+            to { text-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 30px rgba(255, 255, 255, 0.6); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: rgba(255, 255, 255, 0.7); }
+        }
+
+        @keyframes explode {
+            0% {
+                transform: translateY(100vh);
+                opacity: 1;
+            }
+            80% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(0) scale(3);
+                opacity: 0;
+            }
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes balloonRise {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(calc(var(--sway) * 100px));
+                opacity: 0;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .card {
+                padding: 1.5rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .year {
+                font-size: 4rem;
+            }
+            
+            .message {
+                font-size: 1rem;
+            }
+            
+            .gujarati {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="fireworks-container" id="fireworks"></div>
+    
+    <!-- Decorative elements -->
+    <div class="decoration" style="top: 10%; left: 5%; animation: float 3s infinite ease-in-out;">✨</div>
+    <div class="decoration" style="top: 15%; right: 7%; animation: float 4s infinite ease-in-out;">🎉</div>
+    <div class="decoration" style="bottom: 20%; left: 8%; animation: float 5s infinite ease-in-out;">🎊</div>
+    <div class="decoration" style="bottom: 15%; right: 5%; animation: float 3.5s infinite ease-in-out;">⭐</div>
+    
+    <div class="container">
+        <div class="card">
+            <h1></h1>
+            <div class="year"></div>
+            <div class="message-container">
+                <div class="message typing-animation" id="typed-message">
+                    <span class="gujarati">Nava varsh ma pan tame eva j raho! kaam ma zero, reels ma hero! 🤣🔥</span>
+                </div>
+                <div class="message">
+                    <span class="gujarati">Besta Vars ni Hardik Subhechha, mere useless but lovable dosto! 💥</span>
+                </div>
+                <div class="message">
+                    <span class="gujarati">Bestu Vars aavyu, pan tamari improvement ni koi umeed nathi 😜</span>
+                </div>
+                <div class="message">
+                    <span class="gujarati">Bas Insta story ma filter badlaavjo, life to same rehse 😂✨
+Aa vakhate apdi backlog solve thai jay aevi asha 😅</span>
+                </div>
+            </div>
+            <div class="signature">- Yous Tirth 😁</div>
+          
+        </div>
+    </div>
+
+    <script>
+        // Create fireworks
+        function createFireworks() {
+            const container = document.getElementById('fireworks');
+            const colors = ['#ff9a9e', '#fad0c4', '#a1c4fd', '#c2e9fb', '#d4fc79'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement('div');
+                    firework.className = 'firework';
+                    firework.style.left = `${Math.random() * 100}%`;
+                    firework.style.animationDelay = `${Math.random() * 2}s`;
+                    firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    container.appendChild(firework);
+                    
+                    // Remove firework after animation
+                    setTimeout(() => {
+                        firework.remove();
+                    }, 2000);
+                }, i * 200);
+            }
+        }
+
+        // Create confetti
+        function createConfetti() {
+            const container = document.getElementById('fireworks');
+            const colors = ['#ff9a9e', '#fad0c4', '#a1c4fd', '#c2e9fb', '#d4fc79'];
+            
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.animationDelay = `${Math.random() * 5}s`;
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.width = `${Math.random() * 10 + 5}px`;
+                confetti.style.height = `${Math.random() * 20 + 10}px`;
+                container.appendChild(confetti);
+                
+                // Remove confetti after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+
+        // Create balloons
+        function createBalloons() {
+            const container = document.body;
+            const colors = ['#ff9a9e', '#fad0c4', '#a1c4fd', '#c2e9fb', '#d4fc79'];
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const balloon = document.createElement('div');
+                    balloon.className = 'balloon';
+                    balloon.style.left = `${Math.random() * 100}%`;
+                    balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    balloon.style.setProperty('--sway', Math.random() * 2 - 1);
+                    container.appendChild(balloon);
+                    
+                    // Remove balloon after animation
+                    setTimeout(() => {
+                        balloon.remove();
+                    }, 15000);
+                }, i * 500);
+            }
+        }
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', () => {
+            // Start fireworks
+            createFireworks();
+            setInterval(createFireworks, 5000);
+            
+            // Add confetti
+            createConfetti();
+            
+            // Add balloons
+            createBalloons();
+            setInterval(createBalloons, 10000);
+            
+            // Button click effect
+            document.getElementById('wishButton').addEventListener('click', function() {
+                this.innerHTML = '<i class="fas fa-heart"></i> શુભેચ્છા મોકલાઈ!';
+                this.style.background = 'rgba(255, 255, 255, 0.4)';
+                
+                // Create additional fireworks on button click
+                createFireworks();
+                
+                // Reset button after 2 seconds
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-share-alt"></i> શુભેચ્છા મોકલો';
+                    this.style.background = 'rgba(255, 255, 255, 0.2)';
+                }, 2000);
+            });
+            
+            // Add floating animation to card
+            const card = document.querySelector('.card');
+            setInterval(() => {
+                card.style.transform = `translateY(${Math.sin(Date.now() / 1000) * 5}px)`;
+            }, 50);
+            
+            // Add decorative floating animations
+            const decorations = document.querySelectorAll('.decoration');
+            decorations.forEach((decoration, index) => {
+                decoration.style.animationDelay = `${index * 0.5}s`;
+            });
+        });
+    </script>
+</body>
+</html>
